@@ -1,5 +1,56 @@
-[TRUTH TABLE] 16 rows compared against supplied expected_output: 16 PASS, 0 FAIL
-[T01] Normal input: inputs={'reset': '0', 'enable': '1', 'input_a': '1', 'input_b': '1'} expected=1 observed=1 -> PASS
-[T02] Missing or empty input: inputs={'reset': '0', 'enable': '1', 'input_a': '1', 'input_b': ''} expected=INVALID observed=INVALID -> PASS
-[T03] Constraint violation: inputs={'reset': '0', 'enable': '1', 'input_a': '2', 'input_b': '1'} expected=INVALID observed=INVALID -> PASS
-[T04] Reset priority (extra): inputs={'reset': '1', 'enable': '1', 'input_a': '1', 'input_b': '1'} expected=0 observed=0 -> PASS
+==================================================================
+ DIGITAL CONTROLLER - SPECIFY LOGIC (synthetic practice data)
+ Rule: output = (NOT reset) AND enable AND input_a AND input_b
+==================================================================
+
+PART 1: TRUTH TABLE (16 rows from practice-data.csv)
+
+ case | reset | enable |  a  |  b  | expected | model | result
+------------------------------------------------------------------
+ T01  |   0   |   0    |  0  |  0  |    0     |   0   | PASS
+ T02  |   0   |   0    |  0  |  1  |    0     |   0   | PASS
+ T03  |   0   |   0    |  1  |  0  |    0     |   0   | PASS
+ T04  |   0   |   0    |  1  |  1  |    0     |   0   | PASS
+ T05  |   0   |   1    |  0  |  0  |    0     |   0   | PASS
+ T06  |   0   |   1    |  0  |  1  |    0     |   0   | PASS
+ T07  |   0   |   1    |  1  |  0  |    0     |   0   | PASS
+ T08  |   0   |   1    |  1  |  1  |    1     |   1   | PASS
+ T09  |   1   |   0    |  0  |  0  |    0     |   0   | PASS
+ T10  |   1   |   0    |  0  |  1  |    0     |   0   | PASS
+ T11  |   1   |   0    |  1  |  0  |    0     |   0   | PASS
+ T12  |   1   |   0    |  1  |  1  |    0     |   0   | PASS
+ T13  |   1   |   1    |  0  |  0  |    0     |   0   | PASS
+ T14  |   1   |   1    |  0  |  1  |    0     |   0   | PASS
+ T15  |   1   |   1    |  1  |  0  |    0     |   0   | PASS
+ T16  |   1   |   1    |  1  |  1  |    0     |   0   | PASS
+------------------------------------------------------------------
+ SUMMARY: 16 PASS, 0 FAIL out of 16 rows
+
+PART 2: VALIDATION CASES (expected vs observed)
+
+[T01] Normal input
+      inputs  : reset=0, enable=1, a=1, b=1
+      expected: 1
+      observed: 1
+      result  : PASS
+
+[T02] Missing/empty input
+      inputs  : reset=0, enable=1, a=1, b=<blank>
+      expected: INVALID
+      observed: INVALID
+      result  : PASS
+
+[T03] Constraint violation
+      inputs  : reset=0, enable=1, a=2, b=1
+      expected: INVALID
+      observed: INVALID
+      result  : PASS
+
+[T04] Reset priority (extra)
+      inputs  : reset=1, enable=1, a=1, b=1
+      expected: 0
+      observed: 0
+      result  : PASS
+
+INVALID = input was blank or not 0/1, so it is rejected (never silently replaced).
+Saved: output/truth_table.csv, output/validation-results.csv, evidence/run_log.txt

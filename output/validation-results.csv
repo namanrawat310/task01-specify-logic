@@ -1,5 +1,5 @@
 test_id,test_case,expected,observed,pass_fail,evidence
 T01,Normal input,1,1,PASS,"evidence/run_log.txt; inputs={'reset': '0', 'enable': '1', 'input_a': '1', 'input_b': '1'}"
-T02,Missing or empty input,INVALID,INVALID,PASS,"evidence/run_log.txt; inputs={'reset': '0', 'enable': '1', 'input_a': '1', 'input_b': ''}"
+T02,Missing/empty input,INVALID,INVALID,PASS,"evidence/run_log.txt; inputs={'reset': '0', 'enable': '1', 'input_a': '1', 'input_b': ''}"
 T03,Constraint violation,INVALID,INVALID,PASS,"evidence/run_log.txt; inputs={'reset': '0', 'enable': '1', 'input_a': '2', 'input_b': '1'}"
 T04,Reset priority (extra),0,0,PASS,"evidence/run_log.txt; inputs={'reset': '1', 'enable': '1', 'input_a': '1', 'input_b': '1'}"
