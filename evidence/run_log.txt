@@ -1,0 +1,5 @@
+[TRUTH TABLE] 16 rows compared against supplied expected_output: 16 PASS, 0 FAIL
+[T01] Normal input: inputs={'reset': '0', 'enable': '1', 'input_a': '1', 'input_b': '1'} expected=1 observed=1 -> PASS
+[T02] Missing or empty input: inputs={'reset': '0', 'enable': '1', 'input_a': '1', 'input_b': ''} expected=INVALID observed=INVALID -> PASS
+[T03] Constraint violation: inputs={'reset': '0', 'enable': '1', 'input_a': '2', 'input_b': '1'} expected=INVALID observed=INVALID -> PASS
+[T04] Reset priority (extra): inputs={'reset': '1', 'enable': '1', 'input_a': '1', 'input_b': '1'} expected=0 observed=0 -> PASS
